@@ -3,6 +3,7 @@ const mobileMenu = document.getElementById("mobileMenu");
 const headerPrev = document.getElementById("headerPrev");
 const headerNext = document.getElementById("headerNext");
 const chatBot = document.querySelector(".intro-chat");
+const chatToggle = document.getElementById("chatToggle");
 const chatResponse = document.querySelector(".chat-response");
 const chatAnswerButtons = document.querySelectorAll("[data-chat-answer]");
 const desktopLinks = document.querySelectorAll(".nav-tabs a[data-section]");
@@ -24,15 +25,6 @@ const chatAnswers = {
   appointment: `To book an appointment, call us at ${contactPhone}.`,
   info: `For more information, email us at ${contactEmail}.`,
 };
-
-function updateChatBotState() {
-  if (!chatBot) {
-    return;
-  }
-
-  const shouldCollapse = mobileMotionQuery.matches && window.scrollY > 110;
-  chatBot.classList.toggle("is-compact", shouldCollapse);
-}
 
 function closeMobileMenu() {
   menuBtn.classList.remove("active");
@@ -93,6 +85,13 @@ headerNext.addEventListener("click", () => {
   slideToSection(1);
 });
 
+if (chatToggle && chatBot) {
+  chatToggle.addEventListener("click", () => {
+    const isOpen = chatBot.classList.toggle("is-open");
+    chatToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+}
+
 chatAnswerButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const answer = chatAnswers[button.dataset.chatAnswer];
@@ -130,7 +129,6 @@ revealItems.forEach((item) => {
 
 function updateScrollZoom() {
   scrollFrame = null;
-  updateChatBotState();
 
   if (reducedMotionQuery.matches) {
     revealItems.forEach((item) => {
